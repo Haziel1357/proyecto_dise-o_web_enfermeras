@@ -65,7 +65,7 @@ const registrarUsuario = async (req, res) => {
             telefono,
             correo: correoNormalizado,
             password,
-            rol: "enfermero",
+            rol: "Enfermero",
             correoConfirmado: false,
             tokenConfirmacion: tokenHash,
             tokenConfirmacionExpira: expiracion
@@ -87,6 +87,7 @@ const registrarUsuario = async (req, res) => {
             mensaje: "Uusario registrado. Revisa tu correo para confirmar tu cuenta.",
             usuario: {
                 id: usuario._id,
+                rol: usuario.rol,
                 nombre: usuario.nombre,
                 apellido: usuario.apellido,
                 correo: usuario.correo,
@@ -103,7 +104,7 @@ const registrarUsuario = async (req, res) => {
 
         if (error.name === "ValidationError") {
             return res.status(400).json({
-                mensaje: error.msessage
+                mensaje: error.message
             });
         };
 

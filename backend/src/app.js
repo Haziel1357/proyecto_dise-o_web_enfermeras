@@ -21,7 +21,7 @@ app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.get("/", (req, res) => {
     res.json({
-        mensjae: "API --- funcionando correctamente"
+        mensjae: "API MediFlow funcionando correctamente"
     });
 });
 
