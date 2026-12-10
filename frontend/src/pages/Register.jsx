@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import {
     ArrowRight,
     CalendarCheck,
@@ -36,6 +36,7 @@ export const Register = () => {
     const [mensaje, setMensaje] = useState("");
     const [error, setError] = useState("");     // error que devuelve el servidor
     const [cargando, setCargando] = useState(false);
+    const navigate = useNavigate();
 
     const manejarCambio = (e) => {
         const { name, value } = e.target;
@@ -60,9 +61,9 @@ export const Register = () => {
 
         try {
             // resultado.data ya viene limpio (con trim aplicado)
-            const respuesta = await registrarUsuario(resultado.data);
-            setMensaje(respuesta.mensaje);
-            setFormulario(FORMULARIO_VACIO);
+            await registrarUsuario(resultado.data);
+            localStorage.setItem("correoPendienteConfirmacion", resultado.data.correo);
+            navigate("/notificacion", { state: { correo: resultado.data.correo } });
         } catch (err) {
             setError(
                 err.response?.data?.mensaje ||

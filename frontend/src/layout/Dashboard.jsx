@@ -79,9 +79,8 @@ const FilaActividad = ({ actividad, esProxima }) => {
 
   return (
     <li
-      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl ${
-        esProxima ? "bg-[#F0FAF9] border border-teal-200" : "border border-transparent"
-      }`}
+      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl ${esProxima ? "bg-[#F0FAF9] border border-teal-200" : "border border-transparent"
+        }`}
     >
       <span className={`w-12 text-sm font-bold shrink-0 ${completada ? "text-slate-300" : "text-[#17365D]"}`}>
         {formatearHora(actividad.hora)}
@@ -187,6 +186,7 @@ function Dashboard() {
       })
       .catch((err) => {
         if (!activo) return;
+        if (err.response?.status === 404) return; // el módulo de pacientes aún no existe
         console.error(err);
         setError(
           err.name === "ZodError"
