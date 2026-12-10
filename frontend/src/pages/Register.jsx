@@ -22,11 +22,10 @@ import { registerSchema, erroresPorCampo } from "../schemas/authSchemas";
 const FORMULARIO_VACIO = {
     nombre: "",
     apellido: "",
-    direccion: "",
-    celular: "",
+    telefono: "",
     correo: "",
     password: "",
-    confirmarPassword: "",
+    confirmPassword: "",
 };
 
 export const Register = () => {
@@ -62,7 +61,7 @@ export const Register = () => {
         try {
             // resultado.data ya viene limpio (con trim aplicado)
             const datosRegistro = { ...resultado.data };
-            delete datosRegistro.confirmarPassword;
+            delete datosRegistro.confirmPassword;
             const respuesta = await registrarUsuario(datosRegistro);
             setMensaje(respuesta.mensaje);
             setFormulario(FORMULARIO_VACIO);
@@ -221,17 +220,17 @@ export const Register = () => {
                             />
 
                             <Campo
-                                id="celular"
-                                label="Celular"
+                                id="telefono"
+                                label="Telefono"
                                 icono={Phone}
                                 type="tel"
                                 inputMode="numeric"
                                 maxLength={10}
-                                value={formulario.celular}
+                                value={formulario.telefono}
                                 onChange={manejarCambio}
                                 placeholder="Ej. 0999999999"
                                 autoComplete="tel"
-                                error={errores.celular}
+                                error={errores.telefono}
                             />
 
                             <Campo
@@ -269,15 +268,15 @@ export const Register = () => {
                             />
 
                             <Campo
-                                id="confirmarPassword"
+                                id="confirmPassword"
                                 label="Confirmar contraseña"
                                 icono={LockKeyhole}
                                 type={showConfirmPassword ? "text" : "password"}
-                                value={formulario.confirmarPassword}
+                                value={formulario.confirmPassword}
                                 onChange={manejarCambio}
                                 placeholder="Repite tu contraseña"
                                 autoComplete="new-password"
-                                error={errores.confirmarPassword}
+                                error={errores.confirmPassword}
                                 derecha={
                                     <button
                                         type="button"
