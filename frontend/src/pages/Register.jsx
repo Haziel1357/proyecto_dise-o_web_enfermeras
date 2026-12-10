@@ -60,9 +60,7 @@ export const Register = () => {
 
         try {
             // resultado.data ya viene limpio (con trim aplicado)
-            const datosRegistro = { ...resultado.data };
-            delete datosRegistro.confirmPassword;
-            const respuesta = await registrarUsuario(datosRegistro);
+            const respuesta = await registrarUsuario(resultado.data);
             setMensaje(respuesta.mensaje);
             setFormulario(FORMULARIO_VACIO);
         } catch (err) {
