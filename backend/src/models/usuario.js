@@ -37,8 +37,8 @@ const usuarioSchema = new mongoose.Schema(
         },
         rol: {
             type: String,
-            enum: ["Encargado", "enfermero"],
-            default: "enfermero"
+            enum: ["Encargado", "Enfermero"],
+            default: "Enfermero"
         },
         estado: {
             type: Boolean,
