@@ -1,19 +1,18 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import {
-  ArrowRight,
-  CalendarCheck,
-  CheckCircle2,
-  LockKeyhole,
-  Mail,
-  MapPin,
-  Phone,
-  Pill,
-  Plus,
-  ShieldCheck,
-  Stethoscope,
-  User,
-  UserRound,
+    ArrowRight,
+    CalendarCheck,
+    CheckCircle2,
+    LockKeyhole,
+    Mail,
+    Phone,
+    Pill,
+    Plus,
+    ShieldCheck,
+    Stethoscope,
+    User,
+    UserRound,
 } from "lucide-react";
 import { MdVisibility, MdVisibilityOff } from "react-icons/md";
 import { registrarUsuario } from "../services/authService";
@@ -21,59 +20,63 @@ import Campo from "../components/Campo";
 import { registerSchema, erroresPorCampo } from "../schemas/authSchemas";
 
 const FORMULARIO_VACIO = {
-  nombre: "",
-  apellido: "",
-  direccion: "",
-  celular: "",
-  correo: "",
-  password: "",
+    nombre: "",
+    apellido: "",
+    direccion: "",
+    celular: "",
+    correo: "",
+    password: "",
+    confirmarPassword: "",
 };
 
 export const Register = () => {
-  const [showPassword, setShowPassword] = useState(false);
-  const [formulario, setFormulario] = useState(FORMULARIO_VACIO);
-  const [errores, setErrores] = useState({}); // errores de zod por campo
-  const [mensaje, setMensaje] = useState("");
-  const [error, setError] = useState("");     // error que devuelve el servidor
-  const [cargando, setCargando] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [formulario, setFormulario] = useState(FORMULARIO_VACIO);
+    const [errores, setErrores] = useState({}); // errores de zod por campo
+    const [mensaje, setMensaje] = useState("");
+    const [error, setError] = useState("");     // error que devuelve el servidor
+    const [cargando, setCargando] = useState(false);
 
-  const manejarCambio = (e) => {
-    const { name, value } = e.target;
-    setFormulario((previo) => ({ ...previo, [name]: value }));
-    // Quita el error del campo mientras el usuario corrige
-    if (errores[name]) setErrores((previo) => ({ ...previo, [name]: undefined }));
-  };
+    const manejarCambio = (e) => {
+        const { name, value } = e.target;
+        setFormulario((previo) => ({ ...previo, [name]: value }));
+        // Quita el error del campo mientras el usuario corrige
+        if (errores[name]) setErrores((previo) => ({ ...previo, [name]: undefined }));
+    };
 
-  const manejarRegistro = async (e) => {
-    e.preventDefault();
-    setMensaje("");
-    setError("");
+    const manejarRegistro = async (e) => {
+        e.preventDefault();
+        setMensaje("");
+        setError("");
 
-    // Validación con zod antes de llamar al backend
-    const resultado = registerSchema.safeParse(formulario);
-    if (!resultado.success) {
-      setErrores(erroresPorCampo(resultado.error));
-      return;
-    }
-    setErrores({});
-    setCargando(true);
+        // Validación con zod antes de llamar al backend
+        const resultado = registerSchema.safeParse(formulario);
+        if (!resultado.success) {
+            setErrores(erroresPorCampo(resultado.error));
+            return;
+        }
+        setErrores({});
+        setCargando(true);
 
-    try {
-      // resultado.data ya viene limpio (con trim aplicado)
-      const respuesta = await registrarUsuario(resultado.data);
-      setMensaje(respuesta.mensaje);
-      setFormulario(FORMULARIO_VACIO);
-    } catch (err) {
-      setError(
-        err.response?.data?.mensaje ||
-          "No se pudo registrar el usuario. Intenta nuevamente."
-      );
-    } finally {
-      setCargando(false);
-    }
-  };
+        try {
+            // resultado.data ya viene limpio (con trim aplicado)
+            const datosRegistro = { ...resultado.data };
+            delete datosRegistro.confirmarPassword;
+            const respuesta = await registrarUsuario(datosRegistro);
+            setMensaje(respuesta.mensaje);
+            setFormulario(FORMULARIO_VACIO);
+        } catch (err) {
+            setError(
+                err.response?.data?.mensaje ||
+                "No se pudo registrar el usuario. Intenta nuevamente."
+            );
+        } finally {
+            setCargando(false);
+        }
+    };
 
-  return (
+    return (
         <main className="min-h-screen bg-[#F4F9FC] flex items-center justify-center p-4 lg:p-8 font-sans">
             <div className="w-full max-w-[1440px] min-h-[750px] grid grid-cols-1 lg:grid-cols-2 bg-white rounded-[32px] overflow-hidden shadow-[0_20px_80px_rgba(20,60,90,0.08)]">
 
@@ -175,7 +178,7 @@ export const Register = () => {
                     </div>
                 </section>
 
-                                {/* PANEL DERECHO */}
+                {/* PANEL DERECHO */}
                 <section className="flex items-center justify-center p-6 md:p-12 lg:p-16 bg-white">
                     <div className="w-full max-w-md">
                         <div className="mb-8">
@@ -215,18 +218,6 @@ export const Register = () => {
                                 placeholder="Ej. Rojas Mendoza"
                                 autoComplete="family-name"
                                 error={errores.apellido}
-                            />
-
-                            <Campo
-                                id="direccion"
-                                label="Dirección"
-                                icono={MapPin}
-                                type="text"
-                                value={formulario.direccion}
-                                onChange={manejarCambio}
-                                placeholder="Ej. Caldas y Ríos"
-                                autoComplete="street-address"
-                                error={errores.direccion}
                             />
 
                             <Campo
@@ -273,6 +264,36 @@ export const Register = () => {
                                         aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
                                     >
                                         {showPassword ? <MdVisibilityOff size={20} /> : <MdVisibility size={20} />}
+                                    </button>
+                                }
+                            />
+
+                            <Campo
+                                id="confirmarPassword"
+                                label="Confirmar contraseña"
+                                icono={LockKeyhole}
+                                type={showConfirmPassword ? "text" : "password"}
+                                value={formulario.confirmarPassword}
+                                onChange={manejarCambio}
+                                placeholder="Repite tu contraseña"
+                                autoComplete="new-password"
+                                error={errores.confirmarPassword}
+                                derecha={
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#14B8A6] transition-colors"
+                                        aria-label={
+                                            showConfirmPassword
+                                                ? "Ocultar contraseña"
+                                                : "Mostrar contraseña"
+                                        }
+                                    >
+                                        {showConfirmPassword ? (
+                                            <MdVisibilityOff size={20} />
+                                        ) : (
+                                            <MdVisibility size={20} />
+                                        )}
                                     </button>
                                 }
                             />
