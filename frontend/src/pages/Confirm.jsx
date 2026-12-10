@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import {
   AlertCircle,
@@ -13,6 +13,7 @@ import { confirmarCuenta } from "../services/authService.js"; // ajusta según t
 
 function Confirm() {
   const { token } = useParams();
+  const peticionRef = useRef(null);
   const [estado, setEstado] = useState("cargando"); // "cargando" | "exito" | "error"
   const [mensaje, setMensaje] = useState("Verificando tu enlace de confirmación...");
 
@@ -30,7 +31,10 @@ function Confirm() {
 
       try {
         if (typeof confirmarCuenta === "function") {
-          const respuesta = await confirmarCuenta(token);
+          if (!peticionRef.current || peticionRef.current.token !== token) {
+            peticionRef.current = { token, promesa: confirmarCuenta(token) };
+          }
+          const respuesta = await peticionRef.current.promesa;
           if (activo) {
             setEstado("exito");
             setMensaje(

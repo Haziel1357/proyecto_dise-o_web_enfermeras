@@ -11,7 +11,7 @@ import swaggerSpec from "./config/swagger.js";
 const app = express();
 
 app.use(cors({
-    origin: "http//localhost:5173"
+    origin: "http://localhost:5173"
 }));
 
 app.use(express.json());
